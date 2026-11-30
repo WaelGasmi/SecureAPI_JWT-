@@ -1,0 +1,53 @@
+@baseUrl = https://localhost:7005
+@token = <coller-le-token-ici>
+@adminToken = <coller-le-token-admin-ici>
+
+### Register
+POST {{baseUrl}}/api/Auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Ali",
+  "lastName": "triki",
+  "username": "userali",
+  "email": "ali@gmail.com",
+  "password": "Ali_triki2023"
+}
+
+### Login
+POST {{baseUrl}}/api/Auth/token
+Content-Type: application/json
+
+{
+  "email": "ali@gmail.com",
+  "password": "Ali_triki2023"
+}
+
+### Login admin (compte de démonstration)
+POST {{baseUrl}}/api/Auth/token
+Content-Type: application/json
+
+{
+  "email": "admin@secureapi.local",
+  "password": "Admin_12345!"
+}
+
+### Add role (remplacer userId)
+POST {{baseUrl}}/api/Auth/addrole
+Content-Type: application/json
+
+{
+  "userId": "<user-id>",
+  "role": "admin"
+}
+
+### WeatherForecast - sans token (401)
+GET {{baseUrl}}/WeatherForecast
+
+### WeatherForecast - token User (403)
+GET {{baseUrl}}/WeatherForecast
+Authorization: Bearer {{token}}
+
+### WeatherForecast - token admin (200)
+GET {{baseUrl}}/WeatherForecast
+Authorization: Bearer {{adminToken}}
